@@ -1,8 +1,6 @@
-# Welcome to React Router!
+# Rate My Shop - React Router Application
 
-A modern, production-ready template for building full-stack React applications using React Router.
-
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+A modern, production-ready shop rating platform built with React Router and Supabase authentication.
 
 ## Features
 
@@ -11,12 +9,28 @@ A modern, production-ready template for building full-stack React applications u
 - 📦 Asset bundling and optimization
 - 🔄 Data loading and mutations
 - 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
+- 🔐 Supabase Authentication (Email + Google OAuth)
+- 📱 Fully responsive design (Mobile, Tablet, Desktop)
+- 🎨 Modern UI with animations
 - 📖 [React Router docs](https://reactrouter.com/)
+
+## Authentication System
+
+This application uses **Supabase** for authentication with support for:
+- ✅ Email/Password sign up and login
+- ✅ Google OAuth sign-in
+- ✅ Automatic session management
+- ✅ User metadata (full name, role)
 
 ## Getting Started
 
-### Installation
+### 1. Prerequisites
+
+- Node.js 18+ installed
+- A Supabase account and project ([Sign up free](https://supabase.com))
+- Google OAuth credentials (if using Google sign-in)
+
+### 2. Installation
 
 Install the dependencies:
 
@@ -24,7 +38,37 @@ Install the dependencies:
 npm install
 ```
 
-### Development
+### 3. Environment Setup
+
+1. Copy the example environment file:
+
+```bash
+cp .env.example .env
+```
+
+2. Get your Supabase credentials:
+   - Go to your [Supabase project dashboard](https://fcpigjxwvwzdeqfqxaic.supabase.co)
+   - Navigate to Settings → API
+   - Copy your **Project URL** and **anon/public key**
+
+3. Update `.env` with your actual credentials:
+
+```env
+VITE_SUPABASE_URL=https://fcpigjxwvwzdeqfqxaic.supabase.co
+VITE_SUPABASE_ANON_KEY=your_actual_anon_key_here
+```
+
+⚠️ **IMPORTANT**: Replace `your_actual_anon_key_here` with your real Supabase anon key!
+
+### 4. Configure Authentication Providers
+
+See [SUPABASE_SETUP.md](./SUPABASE_SETUP.md) for detailed setup instructions including:
+- Google OAuth configuration
+- Email authentication settings
+- User metadata schema
+- Troubleshooting guide
+
+### 5. Development
 
 Start the development server with HMR:
 
@@ -32,7 +76,36 @@ Start the development server with HMR:
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+Your application will be available at `http://localhost:5174`.
+
+### 6. Test Authentication
+
+1. **Register**: http://localhost:5174/register
+2. **Login**: http://localhost:5174/login
+3. **Home**: http://localhost:5174/
+
+## Project Structure
+
+```
+app/
+├── routes/              # Application routes
+│   ├── home.tsx        # Landing page (responsive)
+│   ├── login.tsx       # Login page with email & Google auth
+│   ├── register.tsx    # Registration page
+│   └── auth.callback.tsx  # OAuth callback handler
+├── lib/
+│   └── supabase.ts     # Supabase client configuration
+└── root.tsx            # Root component
+
+backend/                 # Express.js backend (optional)
+├── config/             # Database and auth config
+├── models/             # Database models
+└── routes/             # API routes
+
+public/                 # Static assets
+└── shops/              # Shop images
+
+```
 
 ## Building for Production
 
